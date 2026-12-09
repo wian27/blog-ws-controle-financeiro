@@ -11,7 +11,6 @@ locale: pt
 show_preview_links: true
 slug:
   encoding: ascii
-  clean_accents: true
 
 collections:
   - name: posts
