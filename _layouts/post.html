@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<article class="article-page">
+  <header class="article-header wrap wrap-reading">
+    <a class="back-link" href="{{ '/' | relative_url }}#artigos">← Voltar aos artigos</a>
+    <div class="article-categories">
+      {% for category in page.categories %}<span>{{ category }}</span>{% endfor %}
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="article-deck">{{ page.description | escape }}</p>{% endif %}
+    <div class="article-byline"><span>Por {{ page.author | default: 'Equipe WS Controle Financeiro' | escape }}</span><span aria-hidden="true">·</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d/%m/%Y' }}</time></div>
+  </header>
+  {% if page.image %}<figure class="article-cover wrap wrap-reading"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}"></figure>{% endif %}
+  <div class="wrap wrap-reading article-body">{{ content }}</div>
+  <section class="article-end wrap wrap-reading">
+    <div class="article-end-mark" aria-hidden="true">WS</div>
+    <div><h2>Organização começa com clareza.</h2><p>Conheça o WS Controle Financeiro e encontre um jeito mais simples de acompanhar sua rotina financeira.</p><a class="button button-primary" href="https://wscontrolefinanceiro.com.br" target="_blank" rel="noopener">Conhecer o sistema <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <section class="more-reading wrap">
+    <div class="section-heading"><div><span class="eyebrow">Continue aprendendo</span><h2>Mais artigos para você</h2></div><a class="text-link" href="{{ '/' | relative_url }}#artigos">Ver todos <span aria-hidden="true">→</span></a></div>
+    <div class="post-grid post-grid-small">
+      {% assign other_posts = site.posts | where_exp: 'post', 'post.url != page.url' | slice: 0, 2 %}
+      {% for post in other_posts %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+  </section>
+</article>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","author":{"@type":"Organization","name":{{ page.author | default: 'Equipe WS Controle Financeiro' | jsonify }}},"publisher":{"@type":"Organization","name":"WS Controle Financeiro","url":"https://wscontrolefinanceiro.com.br"},"mainEntityOfPage":{"@type":"WebPage","@id":"{{ page.url | absolute_url }}"}}
+</script>

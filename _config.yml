@@ -1,0 +1,27 @@
+title: WS em Dia
+email: contato@wscontrolefinanceiro.com.br
+description: Conteúdo prático para organizar o dinheiro pessoal e as finanças do negócio.
+url: https://blog.wscontrolefinanceiro.com.br
+baseurl: ""
+lang: pt-BR
+timezone: America/Sao_Paulo
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: Equipe WS Controle Financeiro
+      image: /assets/img/capa-artigo.svg
+      image_alt: Ilustração de planejamento financeiro

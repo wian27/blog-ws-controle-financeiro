@@ -1,0 +1,57 @@
+---
+layout: default
+title: WS em Dia | Finanças com clareza
+description: Dicas práticas para organizar seu dinheiro pessoal e as finanças do seu negócio.
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Ideias práticas para a vida real</span>
+      <h1>Seu dinheiro,<br><em>mais claro.</em></h1>
+      <p>Organização financeira sem complicação — para a vida pessoal, para o negócio e para tudo que acontece entre os dois.</p>
+      <a class="button button-light" href="#artigos">Explore os artigos <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-sun"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-card"><span class="art-card-kicker">SEU MÊS EM FOCO</span><span class="art-card-line line-long"></span><span class="art-card-line line-mid"></span><div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-card-foot"><b>+</b> clareza no dia a dia</span></div>
+      <span class="art-sticker sticker-top">pessoal</span><span class="art-sticker sticker-bottom">negócio</span>
+    </div>
+  </div>
+  <div class="hero-bottom"><div class="wrap hero-bottom-inner"><span>Aprender · organizar · seguir em frente</span><span class="hero-scroll">Role para descobrir <b aria-hidden="true">↓</b></span></div></div>
+</section>
+
+<section class="welcome wrap">
+  <div><span class="eyebrow">Bem-vindo ao WS em Dia</span><h2>Finanças reais,<br>explicadas com clareza.</h2></div>
+  <p>Um espaço para aprender a cuidar melhor do dinheiro com passos possíveis, exemplos do cotidiano e respeito a cada realidade.</p>
+</section>
+
+{% assign featured = site.posts | where: 'featured', true | first %}
+{% if featured %}
+<section class="featured-section wrap">
+  <div class="section-heading"><div><span class="eyebrow">Para começar</span><h2>Em destaque</h2></div><span class="section-index">01 / WS EM DIA</span></div>
+  <article class="featured-post">
+    <a class="featured-image" href="{{ featured.url | relative_url }}" aria-label="Ler: {{ featured.title | escape }}">
+      {% if featured.image %}<img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | default: featured.title | escape }}" loading="lazy">{% else %}<span class="cover-placeholder" aria-hidden="true"><span>WS</span></span>{% endif %}
+    </a>
+    <div class="featured-content"><div class="post-card-meta"><span>{{ featured.categories | first }}</span><time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: '%d/%m/%Y' }}</time></div><h3><a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></h3><p>{{ featured.description | escape }}</p><a class="button button-primary" href="{{ featured.url | relative_url }}">Ler o artigo <span aria-hidden="true">→</span></a></div>
+  </article>
+</section>
+{% endif %}
+
+<section class="articles-section" id="artigos">
+  <div class="wrap">
+    <div class="section-heading articles-heading"><div><span class="eyebrow">Biblioteca WS</span><h2>Conteúdo para o seu momento</h2></div><label class="search-box"><span class="sr-only">Buscar artigos</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="post-search" type="search" placeholder="Buscar assunto" autocomplete="off"></label></div>
+    <div class="topic-list" aria-label="Filtrar por assunto"><button class="topic-chip is-active" data-category="all" type="button">Todos os assuntos</button>{% for category in site.categories %}<button class="topic-chip" data-category="{{ category[0] | downcase | escape }}" type="button">{{ category[0] | escape }}</button>{% endfor %}</div>
+    <div class="post-grid" id="post-grid">
+      {% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
+      <p class="empty-results" id="empty-results" hidden>Nenhum artigo encontrado. Tente outro termo.</p>
+    </div>
+    <noscript><p class="no-js-note">A busca por assunto precisa do JavaScript ativado. Você ainda pode abrir qualquer artigo acima.</p></noscript>
+  </div>
+</section>
+
+<section class="closing-cta wrap">
+  <div class="closing-mark" aria-hidden="true">WS</div>
+  <div><span class="eyebrow eyebrow-light">Um passo de cada vez</span><h2>Mais organização começa<br>com uma visão mais clara.</h2></div>
+  <a class="button button-light" href="https://wscontrolefinanceiro.com.br" target="_blank" rel="noopener">Conheça o WS <span aria-hidden="true">↗</span></a>
+</section>
